@@ -1,6 +1,6 @@
 # Phase 0 Week 1 Hands-on Project | 第一周动手实战：现代 Python 实用工具库 (AI-Toolkit)
 
-> 紧密对齐 `Learning_plan.md` 第一周动手目标：“用 `uv` 创建独立工作空间，手写一个包含类型注解和装饰器计时器的实用工具脚本”。本实战指南带领你亲手从零搭建一个符合工业级开源规范的现代 Python 工具库，贯通 uv、面向对象魔术方法、强类型系统、高精度计时装饰器与异步并发。
+> 紧密对齐 [`Learning_plan.md`](../Learning_plan.md) 第一周动手目标：“用 `uv` 创建独立工作空间，手写一个包含类型注解和装饰器计时器的实用工具脚本”。本实战指南对应的实现代码已整合至仓库 [`phases/phase0_toolkit/`](../../phases/phase0_toolkit/) 目录，贯通 uv、面向对象魔术方法、强类型系统、高精度计时装饰器与异步并发。
 
 ---
 
