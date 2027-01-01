@@ -398,7 +398,9 @@ async def main() -> None:
     start_time = time.perf_counter()
 
     async with asyncio.TaskGroup() as tg:
-        tasks = [tg.create_task(simulate_agent_run(name, delay)) for name, delay in agents]
+        tasks = [
+            tg.create_task(simulate_agent_run(name, delay)) for name, delay in agents
+        ]
 
     total_time = time.perf_counter() - start_time
 
@@ -408,7 +410,9 @@ async def main() -> None:
 
     print("==========================================================")
     print(f"🚀 4 个 Agent 全部完成！总耗时: {total_time:.2f} 秒")
-    print(f"💡 理论串行耗时需: {sum(d for _, d in agents):.2f} 秒，异步带来约 300% 速度提升！")
+    print(
+        f"💡 理论串行耗时需: {sum(d for _, d in agents):.2f} 秒，异步带来约 300% 速度提升！"
+    )
 
 
 if __name__ == "__main__":

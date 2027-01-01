@@ -201,7 +201,9 @@ class MetricRecord:
 
 metric = MetricRecord(10, 0.23456, 0.945)
 print(metric)  # 调用 __str__: [Epoch 10] Loss: 0.2346 | Accuracy: 94.50%
-print([metric])  # 放在容器中打印时调用 __repr__: [MetricRecord(epoch=10, loss=0.2346, acc=94.50%)]
+print(
+    [metric]
+)  # 放在容器中打印时调用 __repr__: [MetricRecord(epoch=10, loss=0.2346, acc=94.50%)]
 ```
 
 ---
@@ -515,9 +517,7 @@ class DatasetMetadata:
     name: str
     sample_count: int
     tags: list[str] = field(default_factory=list)  # 可变默认值必须用 default_factory
-    created_at: str = field(
-        default_factory=lambda: datetime.datetime.now().isoformat()
-    )
+    created_at: str = field(default_factory=lambda: datetime.datetime.now().isoformat())
 
 
 meta1 = DatasetMetadata(
