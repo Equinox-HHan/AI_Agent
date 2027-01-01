@@ -1,6 +1,6 @@
 # 🎯 AI 复合型卓越本科生全景成长计划 (Learning Plan)
 
-> **版本：** 3.0 (终极重构版)  
+> **版本：** 3.1 (融入 CS336 核心精华与方向分叉附录)  
 > **面向对象：** 计算机 / 人工智能专业本科生  
 > **核心定位：** 拒绝过早死锁单一狭窄赛道，在本科阶段建立**“硬核数学算法底座 + 现代 AI 统一通识 + 极简敏捷工程交付”**的 T 型核心竞争力，最大化未来深造（保研推免、考研复试、名校进组）与前沿就业（大模型、Agent、CV、NLP、ML 算法及工程）的选择权与爆发力。  
 > **学习模式：** **从零全新启程**（彻底清理历史静态 HTML/CSS 内容，专注 Python + AI 核心主线）  
@@ -25,6 +25,7 @@
 6. [附录：拓展知识库（按需选修）](#六附录拓展知识库按需选修)
    - [附录 A：商业级前端 Web 选修（React + TypeScript）](#附录-a商业级前端-web-选修react--typescript)
    - [附录 B：高校 Java / Spring Boot 课程协同备忘](#附录-b高校-java--spring-boot-课程协同备忘)
+   - [附录 C：Stanford CS336 进阶与主攻方向分叉指南（待定决策库）](#附录-cstanford-cs336-进阶与主攻方向分叉指南待定决策库)
 7. [避坑指南、自律系统与里程碑检查表](#七避坑指南自律系统与里程碑检查表)
 
 ---
@@ -69,7 +70,7 @@
 | **深度学习框架** | **PyTorch 2.x** / 张量计算 / 自动求导 | **Datawhale: `thorough-pytorch`（深入浅出PyTorch）** | 把抽象公式转化为 GPU 上飞驰的代码 |
 | **极速原型交付** | **Streamlit** / 纯 Python 响应式 Web | **Streamlit 官方实战** + Hugging Face Spaces | 10 行代码出交互界面，论文/大作业神器 |
 | **后端服务化** | **FastAPI** + Pydantic v2 + 异步并发 | FastAPI Official Tutorial | 现代 Python 接口标准，算法包装利器 |
-| **现代大模型底座** | NLP 演进 / Transformer / 预训练微调 | **Datawhale: `base-llm`** + **`happy-llm`** | 深入模型内部，告别只会调包的黑盒思维 |
+| **现代大模型底座** | NLP 演进 / Transformer / 预训练微调 | **Datawhale: `base-llm`** + **`happy-llm`** + **[Stanford CS336](https://cs336.stanford.edu/)（讲义 & A1）** | 从零手搓现代 LLM 底座，告别只会调包的黑盒思维 |
 | **本地大模型部署** | Ollama / vLLM / GGUF / LoRA | **Datawhale: `self-llm`（开源大模型食用指南）** | Linux/显卡上跑通 Qwen2.5/DeepSeek |
 | **智能体系统工程** | ReAct / Tool Use / LangGraph / MCP | **Datawhale: `hello-agents`** + **`tiny-universe`** | 50行代码手搓白盒，进阶工业级 Agent |
 
@@ -102,8 +103,8 @@
                                          │
                                          ▼
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│ Phase 4：Transformer 与大模型底层 (6周) Datawhale base-llm + happy-llm + self-llm│
-│ 【产出】：手写 Multi-Head Attention、215M 模型预训练剖析、LoRA 微调与本地部署    │
+│ Phase 4：Transformer 与大模型底层 (6周) base-llm + happy-llm + CS336(A1) + self-llm│
+│ 【产出】：手写 BPE 与现代 Transformer/AdamW、215M 预训练剖析、LoRA 微调与本地部署│
 └────────────────────────────────────────┬─────────────────────────────────────────┘
                                          │
                                          ▼
@@ -257,34 +258,33 @@
 
 ### Phase 4：Transformer 统一架构与大模型底层（第 16-21 周）
 
-> **目标：** 攻破现代 AI 的核心命脉——Transformer 架构，从词向量切片、注意力机制到小模型预训练与 LoRA 微调，建立深度的算法壁垒。
+> **目标：** 攻破现代 AI 的核心命脉——Transformer 架构，结合 Datawhale 系列教材与 **Stanford CS336 核心精华（讲义 + Assignment 1）**，从手写字节级 BPE、现代 Transformer（RoPE / RMSNorm / SwiGLU）、手写 AdamW 到小模型预训练剖析与 LoRA 微调，建立硬核底层壁垒。
 
 #### 核心资料
 - **[Datawhale: base-llm（从 NLP 到 LLM 的算法全栈教程）](https://github.com/datawhalechina/base-llm)**（演化脉络）
 - **[Datawhale: happy-llm（动手学大模型）](https://github.com/datawhalechina/happy-llm)**（手写模型与微调实战）
+- **[Stanford CS336: Language Modeling from Scratch](https://cs336.stanford.edu/)（核心讲义 + Assignment 1: Basics）**（不依赖高层封装，从零手搓现代 LLM 训练闭环的最高性价比精华；其余 A2–A5 见[附录 C](#附录-cstanford-cs336-进阶与主攻方向分叉指南待定决策库)）
 - **[Datawhale: self-llm（开源大模型食用指南）](https://github.com/datawhalechina/self-llm)**（本地部署与高效推理）
 
 #### 周度学习与动手计划
-- **第 16 周：从传统 NLP 到词嵌入（`base-llm` 第 1-2 部分）**
-  - 文本预处理与分词：BPE（Byte-Pair Encoding）、WordPiece 分词算法。
-  - 词表示的演进：One-Hot 的局限性 $\rightarrow$ 词向量（Word2Vec / Skip-Gram / CBOW）的几何意义。
-  - 为什么自然语言需要注意力机制：Seq2Seq 瓶颈与 RNN 长期依赖遗忘问题。
+- **第 16 周：从传统 NLP、分词器到词嵌入（`base-llm` 第 1-2 部分 + CS336 A1 Part 1）**
+  - 文本预处理与分词：BPE（Byte-Pair Encoding）、WordPiece 分词算法原理。
+  - **CS336 A1 实战（Tokenizer）：** 纯 Python 手写字节级 BPE Tokenizer（预分词、词表合并与编解码），并结合 CS336 讲义建立 Token / 参数量 / 显存与 FLOPs 资源核算直觉。
+  - 词表示的演进：One-Hot 的局限性 $\rightarrow$ 词向量（Word2Vec / Skip-Gram / CBOW）的几何意义，理解 Seq2Seq 瓶颈与 RNN 长期依赖遗忘问题。
 
-- **第 17 周：手撕 Transformer 核心架构（`happy-llm` 第 1-3 章）**
-  - **自注意力机制（Self-Attention）：** Query, Key, Value 矩阵运算、缩放点积注意力（Scaled Dot-Product）公式推导与代码实现。
+- **第 17 周：手撕现代 Transformer 核心架构（`happy-llm` 第 1-3 章 + CS336 A1 Part 2）**
+  - **自注意力机制（Self-Attention）：** Query, Key, Value 矩阵运算、缩放点积注意力（Scaled Dot-Product）与因果掩码（Causal Mask）公式推导。
   - **多头注意力（Multi-Head Attention）：** 为什么需要多个 Head？维度切分与拼接。
-  - **位置编码（Positional Encoding）：** 绝对正弦位置编码 vs 现代 RoPE（旋转位置编码）的数学原理。
-  - 规范化层与残差：Pre-LN vs Post-LN、Feed-Forward Network (FFN)。
+  - **现代 LLM 关键组件（对标 CS336 A1）：** 用纯 PyTorch 从零实现 **RMSNorm**、**SwiGLU FFN** 与 **RoPE（旋转位置编码）**，不调用 `nn.Transformer` 组装完整 Decoder Block。
 
 - **第 18 周：现代大模型三大架构范式与推理加速**
   - Encoder-only (BERT: 掩码语言模型)、Encoder-Decoder (T5)、Decoder-only (GPT, Llama, Qwen, DeepSeek 为何成为绝对主流？)。
   - 自回归生成机制（Auto-regressive Generation）与采样策略（Temperature, Top-P, Top-K, Repetition Penalty）。
-  - **推理加速利器：** 为什么大模型推理需要 **KV Cache**？手算 KV Cache 显存占用与显存瓶颈分析。
+  - **推理加速利器：** 为什么大模型推理需要 **KV Cache**？手算 KV Cache 显存占用与显存带宽瓶颈分析（联动 CS336 讲义中的 Arithmetic Intensity 概念）。
 
-- **第 19 周：动手手写 215M 小模型预训练剖析（`happy-llm` 实战）**
-  - 研读 `happy-llm` 配套代码：从零定义一个 Decoder-only 模型结构。
-  - 数据集准备：分词编码、`input_ids` 与 `labels` 构建。
-  - 预训练训练循环：交叉熵损失计算、梯度累积（Gradient Accumulation）、学习率预热（Warmup）。
+- **第 19 周：手写优化器与小模型预训练闭环（`happy-llm` 实战 + CS336 A1 Part 3）**
+  - **CS336 A1 实战（训练闭环）：** 手写数值稳定的 **Cross-Entropy Loss**、手写 **AdamW 优化器**、余弦学习率衰减（Cosine LR Schedule with Warmup）与梯度裁剪（Gradient Clipping），逐项跑通 A1 单元测试。
+  - 结合 `happy-llm` 配套代码：完成小规模语料（如 TinyStories）的数据加载、`input_ids` / `labels` 构建与单机训练闭环，深入剖析 215M 模型预训练流程与梯度累积（Gradient Accumulation）。
 
 - **第 20 周：指令微调 (SFT) 与参数高效微调 (PEFT/LoRA)**
   - 预训练模型（Base）到对话模型（Instruct/Chat）的关键飞跃：SFT 对齐格式（System, User, Assistant Prompt Template）。
@@ -382,6 +382,28 @@
 - **核心哲学：** 绝不让 Java 企业级繁复开发打乱你的 AI 主线。
 - **快速映射：** FastAPI 的路由、模型与依赖注入在概念上完全镜像对应 Spring Boot 的 `@RestController`、`DTO` 与 `@Autowired`。课程期末大作业直接套用成熟脚手架（Spring Initializr）快速交差即可。
 
+### 附录 C：Stanford CS336 进阶与主攻方向分叉指南（待定决策库）
+
+> **决策时机提示：** 大二阶段不必急于定死细分赛道。建议先按主线完成 **Phase 2（PyTorch）** 与 **Phase 4（CS336 讲义 + Assignment 1 精华）**，待真正手写过现代 Transformer 并摸清个人兴趣后，再在以下两条方向中择一深耕：
+
+#### 方向 A：保研科研 / LLM 底层算法与 AI Infra 路线（深挖 CS336 完整栈）
+- **适用目标：** 保研名校大模型 / NLP / AI Infra 课题组，或冲击大厂大模型预训练 / 后训练算法岗、训练与推理系统研发岗。
+- **仓库策略：** 参照 `Machine_Learning` 的独立建库模式，单开一个大型专题仓库（如 `LLM_From_Scratch`）系统完成 CS336 剩余作业：
+  - **Assignment 2（Systems）：** 显存与算力 Profiling、用 **Triton** 手写 **FlashAttention-2** GPU Kernel、手写分布式数据并行（DDP）与优化器状态切分（ZeRO 思想）。
+  - **Assignment 3（Scaling Laws）：** Chinchilla 算力最优配比实验与 Scaling Law 曲线拟合。
+  - **Assignment 4（Data）：** Common Crawl 级别语料清洗、MinHash/LSH 去重与质量过滤管线。
+  - **Assignment 5（Alignment / Post-Training）：** 手写 SFT 指令微调以及 **DPO / GRPO** 强化学习后训练算法。
+- **配套节奏调整：**
+  - 可将主线 **Phase 3（Streamlit）由 3 周压缩至 1 周**（满足实验可视化与汇报展示即可）；
+  - 前置补齐 **计算机体系结构 / GPU 存储层级（HBM vs SRAM）与并行计算基础**，并预留少量云端 GPU（如单/多卡 A100 / H100）按需租用预算用于 A2 / A3 / A5 实验。
+
+#### 方向 B：AI Agent / 应用全栈与竞赛落地路线（轻量化吸收 CS336）
+- **适用目标：** AI 应用开发、智能体系统工程师、全栈产品落地、大创竞赛与实习项目快速交付。
+- **学习策略：** 严格沿主线推进 **Phase 2 $\rightarrow$ Phase 3 $\rightarrow$ Phase 4（完成 CS336 讲义 + A1 筑牢底层认知）$\rightarrow$ Phase 5（TinyRAG / TinyAgent / LangGraph / MCP）$\rightarrow$ Phase 6（毕业级 Agent 标杆作品）**。
+- **CS336 其余部分取舍：**
+  - 对 **A2（Triton 算子与分布式）、A3–A5** 仅作讲义级概念理解（理解 FlashAttention 为何省显存、理解 Scaling Laws 与 DPO/GRPO 的工程含义即可），不投入大量时间与算力手写底层 GPU Kernel；
+  - 将主要精力集中在 **高可用 Agent 架构编排、检索与评估体系、工具协议（MCP）以及端到端工程交付** 上。
+
 ---
 
 ## 七、避坑指南、自律系统与里程碑检查表
@@ -401,7 +423,7 @@
 | **第 7 周末** | Phase 1 达成 | 攻克西瓜书核心算法，拥有手推公式笔记与经典分类算法实现 |
 | **第 12 周末** | Phase 2 达成 | 独立编写 PyTorch 训练循环，完成 Fashion-MNIST/ResNet 分类与权重保存 |
 | **第 15 周末** | Phase 3 达成 | 上线首个可交互的 Streamlit 算法实验台并部署到 Hugging Face Spaces |
-| **第 21 周末** | Phase 4 达成 | 深入理解 Multi-Head Attention，跑通小模型预训练剖析与本地 LoRA 微调 |
+| **第 21 周末** | Phase 4 达成 | 跑通 CS336 A1 手写 BPE / 现代 Transformer / AdamW 单元测试，完成小模型预训练剖析与本地 LoRA 微调 |
 | **第 26 周末** | Phase 5 达成 | 手写实现白盒 TinyRAG 与 TinyAgent，掌握 LangGraph 复杂状态工作流 |
 | **第 30 周末** | 终极毕业 | 拥有 1 个展示级的开源毕业级 AI 项目，包含演示 Demo 与架构长文 |
 

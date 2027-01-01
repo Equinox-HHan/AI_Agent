@@ -69,7 +69,7 @@ AI_Agent/
 | **Phase 1** | 机器学习理论底座（周志华《西瓜书》+《南瓜书》+ 实验） | 已学完 / 复习中 | 独立仓库 [`Equinox-HHan/Machine_Learning`](https://github.com/Equinox-HHan/Machine_Learning) |
 | **Phase 2** | 深度学习与 PyTorch 核心（`thorough-pytorch`） | 规划中 | 本仓库 `phases/` 或独立仓库 |
 | **Phase 3** | Streamlit 极速原型与 FastAPI 服务化 | 规划中 | 本仓库 `phases/` |
-| **Phase 4** | Transformer 统一架构与大模型底层（`base-llm` / `happy-llm`） | 规划中 | 视体量独立建库 |
+| **Phase 4** | Transformer 统一架构与大模型底层（`base-llm` / `happy-llm` / CS336 讲义 & A1） | 规划中 | 视体量独立建库 |
 | **Phase 5** | 智能体 Agent 与复合系统（`tiny-universe` / `hello-agents` / MCP） | 规划中 | 本仓库 `phases/` 或独立仓库 |
 | **Phase 6** | 毕业级标杆作品集与开源交付 | 规划中 | 独立仓库 |
 
@@ -120,5 +120,6 @@ uv run ruff check .
 ## 致谢与参考生态
 
 - **[Datawhale 开源社区](https://github.com/datawhalechina)**：`pumpkin-book`、`thorough-pytorch`、`base-llm`、`happy-llm`、`self-llm`、`tiny-universe`、`hello-agents`
+- **[Stanford CS336](https://cs336.stanford.edu/)**：*Language Modeling from Scratch*（Phase 4 核心手搓实战与附录进阶路线参考）
 - **[MIT The Missing Semester](https://missing.csail.mit.edu/)**：现代计算机工程工具链素养
 - **License**：遵循 [MIT License](https://opensource.org/licenses/MIT) 开源协议。
